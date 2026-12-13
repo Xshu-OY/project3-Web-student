@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>公开手记 · 纸间</title>
+  <style>:root { color-scheme: light; --paper: #faf8f2; --ink: #233830; --rule: #c8cdc3; --accent: #255d50; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.65 "Microsoft YaHei", "PingFang SC", sans-serif; }
+.wrap { width: min(850px, 88%); margin: auto; }
+header { border-bottom: 1px solid var(--rule); }
+.bar, nav, .byline, .mast { display: flex; align-items: center; }
+.bar { min-height: 78px; justify-content: space-between; gap: 1em; }
+a, .link { color: var(--accent); text-underline-offset: .22em; }
+.brand { font: bold 24px "STSong", "SimSun", serif; color: var(--ink); text-decoration: none; }
+.brand span, .mast span, .byline, .back, .identity { font: 14px/1.5 "Microsoft YaHei", sans-serif; color: #4c6155; }
+nav { gap: 1.1em; flex-wrap: wrap; }
+nav a, .button { text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+.button { color: white; background: var(--accent); padding: .42em 1.1em; border: 1px solid var(--accent); border-radius: 3px; display: inline-block; }
+.link { border: 0; background: transparent; padding: 0; }
+.mast { justify-content: space-between; flex-wrap: wrap; padding: 46px 0 18px; border-bottom: 2px solid var(--ink); gap: 8px; align-items: baseline; }
+h1,h2 { font-family: "STSong","SimSun","Noto Serif CJK SC",serif; }
+h1 { font-size: clamp(36px,5vw,54px); line-height: 1.25; margin: 0; }
+article { padding: 25px 0 27px; border-bottom: 1px solid var(--rule); }
+.byline { gap: 16px; font-size: 13px; }
+.byline span { font-weight: bold; }
+h2 { margin: 8px 0; font-size: 27px; line-height: 1.5; }
+.prose, h2, .identity, .byline span { overflow-wrap: anywhere; }
+.edit { display: inline-block; margin-top: .9em; font-size: 14px; }
+.formpage { max-width: 640px; padding: 32px 0 56px; }
+.formpage h1 { margin: 20px 0; }
+.formpage label { display: block; margin: 16px 0 4px; font-weight: bold; }
+.formpage input:not([type=hidden]), .formpage textarea { width: 100%; font: inherit; padding: 9px 12px; border: 1px solid #889a8d; border-radius: 3px; background: white; color: var(--ink); }
+.helptext, .formpage ul { font-size: 14px; }
+.errorlist { color: #922e25; }
+.submit { margin-top: 18px; }
+.empty { margin: 30px 0; }
+@media (max-width: 520px) { .bar { align-items: flex-start; padding: 14px 0; flex-direction: column; } .mast { padding-top: 30px; } }
+</style>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="/">纸间<span> / 公开博客</span></a>
+    <nav aria-label="主导航">
+      
+        <a href="/accounts/login/">登录</a>
+        <a class="button" href="/accounts/register/">注册</a>
+      
+    </nav>
+  </div></header>
+  <main class="wrap">
+<div class="mast"><h1>公开手记</h1><span>按发布时间 · 从早到晚</span></div>
+
+<article>
+  <div class="byline"><span>blog_admin</span><time datetime="2026-12-10T23:10:58.088396+08:00">2026-12-10 23:10</time></div>
+  <h2>第一篇手记：打开首页</h2>
+  <div class="prose">第一次运行站点，首页把每位作者的手记按发布时间排在一起。</div>
+  
+</article>
+
+<article>
+  <div class="byline"><span>blog_admin</span><time datetime="2026-12-10T23:10:58.105523+08:00">2026-12-10 23:10</time></div>
+  <h2>第二篇手记：编辑之后</h2>
+  <div class="prose">修改正文时保留原发布时间，读者仍能按原顺序读到这篇记录。</div>
+  
+</article>
+
+<article>
+  <div class="byline"><span>writer_a</span><time datetime="2026-12-10T23:10:58.753015+08:00">2026-12-10 23:10</time></div>
+  <h2>课堂记录</h2>
+  <div class="prose">第二次校订</div>
+  
+</article>
+
+</main>
+</body></html>

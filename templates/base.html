@@ -1,0 +1,24 @@
+{% load static %}<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}公开手记{% endblock %} · 纸间</title>
+  <link rel="stylesheet" href="{% static 'blogs/style.css' %}">
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="{% url 'blogs:index' %}">纸间<span> / 公开博客</span></a>
+    <nav aria-label="主导航">
+      {% if user.is_authenticated %}
+        <span class="identity">{{ user.username }}</span>
+        <a class="button" href="{% url 'blogs:new' %}">写博文</a>
+        <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="link">退出</button></form>
+      {% else %}
+        <a href="{% url 'accounts:login' %}">登录</a>
+        <a class="button" href="{% url 'accounts:register' %}">注册</a>
+      {% endif %}
+    </nav>
+  </div></header>
+  <main class="wrap">{% block content %}{% endblock %}</main>
+</body></html>

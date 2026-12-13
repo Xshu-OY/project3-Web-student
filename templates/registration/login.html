@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}登录{% endblock %}
+{% block content %}
+<section class="formpage"><h1>登录</h1>
+<form method="post">{% csrf_token %}{{ form.as_div }}
+{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+<button class="button submit">登录</button></form>
+<p>还没有账号？ <a href="{% url 'accounts:register' %}">注册账号</a></p></section>
+{% endblock %}

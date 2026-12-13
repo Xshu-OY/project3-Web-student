@@ -1,0 +1,248 @@
+% ============================================================
+%  深圳大学实验报告模板（SZU Experiment Report Template）
+% This template can be modified according to the specific requirements of your experiment or project.
+% Produced by: Chao Fan and Kewei Ou, AI School of SZU
+% ============================================================
+
+\documentclass[a4paper,12pt]{article}
+
+% ----------------------------
+% 中文与字体支持
+% ----------------------------
+\usepackage{fontspec}    % 字体支持
+\usepackage{xeCJK}       % 中文字体支持
+\IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{\setCJKmainfont[AutoFakeBold=2]{SimSun}}
+\usepackage{booktabs,tabularx}
+\setlength{\headheight}{16pt} % 设置中文字体（Overleaf自带Noto字体）
+
+% ----------------------------
+% 页面设置与常用宏包
+% ----------------------------
+\usepackage{geometry}    % 页面边距控制
+\geometry{left=1in, right=1in, top=1in, bottom=1in}
+
+\usepackage{graphicx}    % 插入图片
+\usepackage{fancyhdr}    % 页眉页脚控制
+\usepackage{tikz}        % 绘制框线等图形
+\usetikzlibrary{calc}    % 坐标计算
+
+% ----------------------------
+% 页眉页脚设置
+% ----------------------------
+% \pagestyle{fancy}
+\fancyhf{} % 清空默认页眉页脚
+% \fancyhead[L]{深圳大学实验报告} % 左侧页眉文字
+\fancyhead[C]{} % 中间空
+\fancyhead[R]{} % 右侧空
+
+% ============================================================
+%                      文档开始
+% ============================================================
+
+\begin{document}
+
+% ============================================================
+% 封面页
+% ============================================================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    \Huge{\textbf{深 \ 圳 \ 大 \ 学 \ 实 \ 验  \ 报 \ 告}}\\[1.5cm]
+    
+    {\Large\textbf{课程名称}\quad\underline{\makebox[8cm][c]{Python程序设计}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{项目名称}}
+\underline{\makebox[8cm][c]{项目三：Django 多用户博客}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{学 \quad \quad 院}}
+\underline{\makebox[8cm][c]{人工智能学院}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{专 \quad \quad 业}}
+\underline{\makebox[8cm][c]{人工智能}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{指导教师}}
+\underline{\makebox[8cm][c]{舒婷}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{报 \quad 告 \quad 人}}
+\underline{\makebox[3cm][c]{欧阳鑫耀}}
+\hspace{0.5cm}
+\textbf{学号}
+\underline{\makebox[3cm][c]{2025681116}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{实验时间}}
+\underline{\makebox[8cm][c]{2026年12月10日}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{提交时间}}
+\underline{\makebox[8cm][c]{}}}\\[1.5cm]
+
+    \vfill
+    \Large{\textbf{教务处制}}
+\end{titlepage}
+
+\newpage
+
+% ============================================================
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Python 程序设计}
+\fancyhead[R]{\small 项目三\quad Web 开发}
+\fancyfoot[C]{\small 正文 \thepage\ / 3}
+\setcounter{page}{1}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.28}
+
+\section{任务、数据与方法}
+\subsection*{从公开阅读到作者编辑}
+本实验实现教材 19-1 Blog 和 19-5 Protected Blog。读者无需登录即可按发布时间从早到晚阅读全部博文。登录后，作者可以提交新稿，也可以修改自己的旧稿。一篇文章在编辑前后应保留相同的主键、作者及初次发布时间。
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{2.2cm}X X@{}}
+\toprule
+操作 & 输入 & 输出与判定条件 \\
+\midrule
+阅读首页 & 访客的 GET 请求 & 全体作者的文章全文；同一时刻按主键升序。\\
+发布博文 & 已登录用户、标题、正文 & 保存一行，作者取当前会话；首页可读。\\
+修改博文 & 用户、文章主键、修订内容 & 归属匹配时更新原行；查无匹配时结束。\\
+后台录入 & 超级用户、两组标题与正文 & 通过 Admin 新增表单保存，公开首页可见。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{一次提交如何到达数据库}
+项目 \texttt{Blog} 管理 URL、应用和数据库配置。浏览器将表单交给 \texttt{blogs} 的视图；视图负责身份、归属和数据处理；模板通过公共父页呈现导航。账号注册由 \texttt{accounts} 处理，登录和退出分别使用 Django 的内置视图。首页通过 \texttt{select\_related("owner")} 同时读取文章及作者。
+
+\texttt{BlogPost} 的 \texttt{title} 最长 200 字符，\texttt{text} 保存长文本，\texttt{date\_added} 在首次写入时生成。\texttt{owner} 为非空外键。表单只接收标题和正文；新增视图验证后生成待保存对象，赋予当前作者，再写入。编辑视图先按“主键＋当前作者”查询，随后将同一实例传给表单。验证失败时，原输入和错误信息随页面返回。
+
+\subsection*{本人贡献与协作说明}
+我整理了项目概括、教学课件和评分标准，明确两道练习的功能边界、交付物及正文页数。源码实现、数据录入验证、测试和报告撰写由 AI 根据我提供的要求协助完成。
+\newpage
+
+\section{复现环境与验收过程}
+\textbf{环境。} 实测环境为 Windows、Python 3.12.0、Django 5.2.8 与 SQLite 3.42.0。项目采用 SQLite 文件数据库、Asia/Shanghai 时区与本地开发端口 8000。以下命令在包含 \texttt{manage.py} 的目录执行。
+
+\subsection*{创建环境、录入两篇短文}
+{\small\begin{verbatim}
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+\end{verbatim}}
+在 \texttt{http://127.0.0.1:8000/admin/} 登录，进入“博客／博文／增加”，分别保存两篇短文。也可在第二个已激活的终端运行 \texttt{python manage.py demo\_posts myadmin}，最后一项替换为实际管理员名。该命令在本机通过 Admin 新增表单录入，连续运行会跳过同作者的同名样例。
+
+\subsection*{用同一篇文章检验不同身份}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{2.1cm}X p{4.6cm}@{}}
+\toprule
+身份 & 操作 & Django 集成验收预期 \\
+\midrule
+游客 & 退出并访问首页；再打开新增页 & 首页 200；新增页 302 转登录。\\
+作者 A & 注册，发表“课堂记录”，将正文修订为“第二次校订” & 成功后回首页；行数及作者在编辑前后一致。\\
+读者 B & 阅读 A 的文章；打开同一编辑地址，再提交修改 & 仍能读全文；两次编辑请求均为 404，原文保留。\\
+作者 A & 输入空白标题，或提交超过 200 字符的标题 & 表单回显字段错误，无额外写入。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{核对命令}
+{\small\begin{verbatim}
+python manage.py check
+python manage.py makemigrations --check --dry-run
+python manage.py test blogs -v 2
+\end{verbatim}}
+系统检查返回 0 个问题，迁移一致性检查返回 No changes detected。项目包附带三篇博文的数据库快照；可直接阅读，或在新的项目副本中将数据库更名后重新迁移，按上述顺序从空库复现。
+\newpage
+
+\section{结果、证据与分析反思}
+\subsection*{三篇博文的实际写入与读回}
+在一份空 SQLite 库中创建超级用户 \texttt{blog\_admin}。四个独立的 Django 测试客户端分别代表管理员、作者、另一注册用户和游客；提交表单时启用 CSRF 校验。下表取自实际视图响应与 ORM 读回。资料包保留了 12 条关键请求以及游客收到的首页 HTML。
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{2.4cm}p{3.7cm}X@{}}
+\toprule
+操作者 & 请求与响应 & 最终可核对的结果 \\
+\midrule
+管理员 & 后台新增两次，均 302 & 首页第 1、2 篇是《第一篇手记：打开首页》和《第二篇手记：编辑之后》，作者均为管理员。\\
+\texttt{writer\_a} & 新增 302；打开编辑页 200；保存 302 & 第 3 篇《课堂记录》的编辑页预填“第一次发布”；提交后正文变为“第二次校订”。\\
+游客 & 首页 200；新增页 302 & 首页返回全部三篇及修订后的正文；新增请求转向登录页，保留原目的地址。\\
+\texttt{reader\_b} & 对第 3 篇的编辑 GET、POST 均 404 & 再查库仍为第 3 行、原作者和“第二次校订”。发布与编辑后的原始时间戳相同。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{独立测试与失败边界}
+\texttt{manage.py test blogs -v 2} 在独立测试库中运行 \textbf{13 项，全部通过}。排序测试把后插入的两行设为相同的较早时间，断言两行排在原文章之前，且彼此依主键升序。无效表单测试分别向新增页和编辑页提交空表、空白标题、201 字符标题及空白正文，均要求原数据保持不变。令牌测试先得到 403，再以有效令牌重新提交并成功跳转。
+
+\subsection*{原因、局限与改进}
+作者和读者都已登录，访问的是同一编辑地址，结果却分别为 200 和 404。差异来自编辑视图同时查询文章主键和当前作者。前端隐藏读者的编辑按钮只改善操作体验；直接提交同一地址时，后端仍会在构造表单前结束请求。修订后主键、作者、创建时间均未改变，说明表单更新了原记录。
+
+测试客户端覆盖路由、认证、表单、模板和数据库。此次验证未测量多用户同时编辑同一篇文章时的覆盖行为，也未进行浏览器像素级比较。若需支持多人或多设备编辑，可增加版本号，在保存时比较版本并提示冲突；数据量增大时，可在现有排序键上增加分页。
+\smallskip
+
+\small\noindent\textbf{复核材料}\quad \texttt{evidence/http-demo.json} 提供请求及读回数据，\texttt{evidence/django-tests.txt} 保留逐项测试输出。方法对应《Web Mechanics》第 11--15 页、《Django》第 28--38、50--60 页。
+
+\clearpage\pagestyle{empty}
+% 批阅与成绩评定页
+% ============================================================
+
+% 绘制正文外框（包含批阅区域）
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[thick] 
+    ($(current page.north west)+(2cm,-3cm)$) 
+    rectangle 
+    ($(current page.south east)+(-2cm,3.5cm)$);
+\end{tikzpicture}
+
+\vspace{1cm}
+
+% 批阅区
+\noindent \textbf{指导教师批阅意见：}
+\vspace{6cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent \textbf{成绩评定：}
+\vspace{2cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent
+\hfill
+\textbf{指导教师签字：}\quad\quad\quad\quad\quad\\[0.5cm]
+
+\hfill
+\textbf{年}\quad\quad
+\textbf{月}\quad\quad
+\textbf{日}\quad
+
+\vspace{1cm}
+
+% 备注部分
+\noindent \textbf{备注：}
+
+% 框外的注释
+\begin{tikzpicture}[remember picture, overlay]
+  \node[
+    anchor=north west,
+    inner sep=0pt,
+    text width=\dimexpr\paperwidth-4cm\relax
+  ] at ($(current page.south west)+(2cm,3.1cm)$) {
+    \begin{minipage}{\dimexpr\paperwidth-4cm\relax}
+      \small
+      \noindent
+      \textbf{注：}\;1、报告内的项目或内容设置，可根据实际情况加以调整和补充。\\[0.2cm]
+      \phantom{\textbf{注：}\;}2、教师批改学生实验报告时间应在学生提交实验报告时间后 10 日内。
+    \end{minipage}
+  };
+\end{tikzpicture}
+
+% ============================================================
+%                      文档结束
+% ============================================================
+
+\end{document}

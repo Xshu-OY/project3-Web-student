@@ -1,0 +1,119 @@
+{
+  "transport": "Django test client: WSGI requests, rendered HTML, SQLite, independent sessions and enforced CSRF",
+  "django": "5.2.8",
+  "events": [
+    {
+      "actor": "blog_admin",
+      "method": "POST",
+      "path": "/admin/login/",
+      "status": 302,
+      "location": "/admin/"
+    },
+    {
+      "actor": "blog_admin",
+      "method": "POST",
+      "path": "/admin/blogs/blogpost/add/",
+      "status": 302,
+      "location": "/admin/blogs/blogpost/"
+    },
+    {
+      "actor": "blog_admin",
+      "method": "POST",
+      "path": "/admin/blogs/blogpost/add/",
+      "status": 302,
+      "location": "/admin/blogs/blogpost/"
+    },
+    {
+      "actor": "writer_a",
+      "method": "POST",
+      "path": "/accounts/register/",
+      "status": 302,
+      "location": "/"
+    },
+    {
+      "actor": "reader_b",
+      "method": "POST",
+      "path": "/accounts/register/",
+      "status": 302,
+      "location": "/"
+    },
+    {
+      "actor": "writer_a",
+      "method": "POST",
+      "path": "/posts/new/",
+      "status": 302,
+      "location": "/"
+    },
+    {
+      "actor": "writer_a",
+      "method": "GET",
+      "path": "/posts/3/edit/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "actor": "writer_a",
+      "method": "POST",
+      "path": "/posts/3/edit/",
+      "status": 302,
+      "location": "/"
+    },
+    {
+      "actor": "guest",
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "actor": "guest",
+      "method": "GET",
+      "path": "/posts/new/",
+      "status": 302,
+      "location": "/accounts/login/?next=/posts/new/"
+    },
+    {
+      "actor": "reader_b",
+      "method": "GET",
+      "path": "/posts/3/edit/",
+      "status": 404,
+      "location": null
+    },
+    {
+      "actor": "reader_b",
+      "method": "POST",
+      "path": "/posts/3/edit/",
+      "status": 404,
+      "location": null
+    }
+  ],
+  "before": {
+    "id": 3,
+    "text": "第一次发布",
+    "owner": "writer_a",
+    "date_added": "2026-12-10T15:10:58.753015+00:00"
+  },
+  "after_author_edit_and_reader_attempt": {
+    "id": 3,
+    "text": "第二次校订",
+    "owner": "writer_a",
+    "date_added": "2026-12-10T15:10:58.753015+00:00"
+  },
+  "public_rows": [
+    [
+      1,
+      "第一篇手记：打开首页",
+      "blog_admin"
+    ],
+    [
+      2,
+      "第二篇手记：编辑之后",
+      "blog_admin"
+    ],
+    [
+      3,
+      "课堂记录",
+      "writer_a"
+    ]
+  ]
+}

@@ -1,0 +1,50 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+Found 13 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: accounts, messages, staticfiles
+  Apply all migrations: admin, auth, blogs, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying blogs.0001_initial... OK
+test_admin_adds_two_public_posts_once (blogs.tests.BlogTests.test_admin_adds_two_public_posts_once) ... ok
+test_admin_edit_queryset_respects_ownership (blogs.tests.BlogTests.test_admin_edit_queryset_respects_ownership) ... ok
+test_create_assigns_signed_in_owner (blogs.tests.BlogTests.test_create_assigns_signed_in_owner) ... ok
+test_csrf_is_required (blogs.tests.BlogTests.test_csrf_is_required) ... ok
+test_empty_home (blogs.tests.BlogTests.test_empty_home) ... ok
+test_guest_write_requests_redirect (blogs.tests.BlogTests.test_guest_write_requests_redirect) ... ok
+test_invalid_forms_do_not_write (blogs.tests.BlogTests.test_invalid_forms_do_not_write) ... ok
+test_invalid_registration_creates_no_user (blogs.tests.BlogTests.test_invalid_registration_creates_no_user) ... ok
+test_missing_post (blogs.tests.BlogTests.test_missing_post) ... ok
+test_other_user_cannot_open_or_save_edit (blogs.tests.BlogTests.test_other_user_cannot_open_or_save_edit) ... ok
+test_owner_edits_in_place (blogs.tests.BlogTests.test_owner_edits_in_place) ... ok
+test_public_home_orders_all_authors_and_ties (blogs.tests.BlogTests.test_public_home_orders_all_authors_and_ties) ... ok
+test_register_login_and_logout (blogs.tests.BlogTests.test_register_login_and_logout) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.956s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
